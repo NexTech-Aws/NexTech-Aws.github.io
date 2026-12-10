@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Parveez — AWS cloud infrastructure, support and practical project portfolio.">
+<title>Parveez | AWS Cloud Portfolio</title>
+<style>
+:root{--bg:#031027;--bg2:#061a3b;--blue:#078cff;--cyan:#25baff;--white:#f5f8ff;--muted:#c0cce0;--line:rgba(58,143,255,.27);--green:#43df77}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}.wrap{width:min(1510px,94%);margin:auto}
+header{height:78px;background:rgba(2,13,33,.97);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:13px;min-width:250px}.brand svg{width:56px;height:48px;color:var(--blue)}
+.brand strong{font-size:27px;line-height:1.05;display:block;letter-spacing:-.7px}.brand small{font-size:13px;color:#d4e2f5;letter-spacing:.3px}
+.links{display:flex;align-items:center;gap:clamp(18px,3vw,48px);font-size:15px;color:#e4edfa}.links a{height:78px;display:flex;align-items:center;position:relative;transition:color .25s}
+.links a:after{content:"";position:absolute;bottom:8px;left:0;width:0;height:3px;background:var(--cyan);transition:width .25s}.links a:hover,.links a.active{color:var(--cyan)}.links a:hover:after,.links a.active:after{width:100%}
+.github-top{border:1px solid #1764b6;border-radius:30px;padding:11px 18px;font-size:13px;display:flex;align-items:center;gap:9px;white-space:nowrap;transition:.25s}
+.github-top:hover{background:#0b4b91;box-shadow:0 0 22px #087cff66;transform:translateY(-2px)}
+.hero{min-height:475px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 69% 52%,#0756a8 0%,#062b60 24%,transparent 55%),linear-gradient(110deg,#020d22 0%,#03142f 48%,#062e68 100%)}
+.hero:before{content:"";position:absolute;right:13%;top:-130px;width:430px;height:760px;transform:rotate(24deg);border-radius:50%;border-left:100px solid rgba(14,119,240,.38);border-right:42px solid rgba(50,163,255,.16);filter:blur(.3px)}
+.hero:after{content:"";position:absolute;right:-5%;top:0;width:36%;height:100%;background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(49,157,255,.12) 35px 38px),linear-gradient(90deg,transparent,rgba(25,113,211,.2));opacity:.6}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.12fr .88fr;min-height:475px;align-items:center}
+.hero-copy{padding:48px 0 35px;max-width:720px}
+.pill{display:inline-flex;align-items:center;gap:12px;border:1px solid #167bc6;border-radius:30px;padding:9px 16px;background:rgba(8,45,91,.75);font-size:14px;margin-bottom:15px;color:#f0f7ff}
+.pill svg{width:21px;height:21px;color:var(--cyan)}
+h1{font-size:clamp(48px,5.5vw,82px);line-height:1.03;letter-spacing:-3px;margin:0 0 5px;font-weight:800}h1 span{color:#119aff}
+.role{font-size:clamp(23px,2.7vw,38px);font-weight:750;line-height:1.2;margin:0 0 18px;letter-spacing:-.8px}
+.lead{font-size:17px;color:#d0dced;max-width:650px;margin:0 0 25px}
+.buttons{display:flex;gap:16px;flex-wrap:wrap}
+.btn{position:relative;overflow:hidden;isolation:isolate;min-height:52px;padding:0 22px;border-radius:30px;border:1.5px solid #168fff;display:inline-flex;align-items:center;justify-content:center;gap:11px;font-weight:650;font-size:14px;transition:transform .25s,box-shadow .25s,background .25s}
+.btn svg{width:21px;height:21px;flex:none}.btn:before{content:"";position:absolute;z-index:-1;inset:0;transform:translateX(-105%);background:linear-gradient(105deg,transparent,rgba(255,255,255,.23),transparent);transition:transform .55s}
+.btn:hover{transform:translateY(-4px);box-shadow:0 9px 26px rgba(0,128,255,.34)}.btn:hover:before{transform:translateX(105%)}
+.btn.primary{background:linear-gradient(105deg,#0879f5,#08a6ff);border-color:transparent}.btn.outline{background:rgba(3,17,42,.68)}.btn.whatsapp{border-color:#37d66c;color:#dfffe9;background:rgba(2,37,30,.58)}.btn.whatsapp:hover{box-shadow:0 9px 26px rgba(42,220,105,.2)}
+.benefits{display:flex;gap:23px;align-items:center;flex-wrap:wrap;margin-top:24px;color:#e6eefb;font-size:14px}
+.benefits span{display:flex;align-items:center;gap:9px}.benefits svg{width:22px;height:22px;color:var(--blue)}.benefits i{height:27px;width:1px;background:#9ab4d8}
+.hero-person{height:475px;position:relative;display:flex;align-items:flex-end;justify-content:flex-end;overflow:hidden;z-index:2}
+.hero-person:before{content:"";position:absolute;right:4%;bottom:-80px;width:390px;height:430px;border-radius:50%;background:radial-gradient(ellipse,rgba(15,116,224,.24),rgba(5,39,86,.10) 52%,transparent 72%);pointer-events:none}
+.hero-reference-image{position:relative;z-index:2;display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 18px rgba(0,0,0,.20))}
+.person-glow,.cloud-server{display:none}
+.section{padding:32px 0 35px;border-bottom:1px solid rgba(49,124,218,.22);background:linear-gradient(90deg,#041630,#061b3b 50%,#03132c)}
+.section-head{display:flex;align-items:center;gap:18px}.section-head .bar{width:50px;height:6px;border-radius:8px;background:#159cff;flex:none}
+.section-head h2{font-size:28px;line-height:1.15;margin:0 0 4px;letter-spacing:-.6px}.section-head p{margin:0;color:#d1dced;font-size:15px}
+.services-row{display:grid;grid-template-columns:290px 1fr;gap:25px;align-items:center}
+.services-intro .btn{margin-top:14px;min-height:42px;padding:0 18px;font-weight:500}
+.services-list{display:grid;grid-template-columns:repeat(6,1fr);gap:17px}
+.service{min-height:135px;border:1px solid #1c4275;border-radius:17px;background:linear-gradient(145deg,#0a2450,#061a3a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transition:.25s;box-shadow:inset 0 1px rgba(255,255,255,.035)}
+.service:hover{transform:translateY(-6px);border-color:#168fff;box-shadow:0 12px 28px #007cff24}
+.service svg{width:43px;height:43px}.service strong{font-size:16px}.service small{font-size:14px;color:#e0e9f7}
+.projects{background:radial-gradient(ellipse at 84% 50%,#063e83 0%,transparent 34%),linear-gradient(110deg,#041632,#03112a)}
+.projects-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.projects-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.project{border:1px solid #1a467c;border-radius:13px;overflow:hidden;background:#071a38;transition:.25s}
+.project:hover{transform:translateY(-5px);border-color:#169aff;box-shadow:0 12px 30px #007cff25}
+.project-art{height:145px;background:linear-gradient(145deg,#102c51,#06152e);display:grid;place-items:center;border-bottom:1px solid #1b4778;position:relative;overflow:hidden}
+.project-art:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,#138eff1c,transparent 70%)}
+.project-art svg{width:82px;height:82px;position:relative;filter:drop-shadow(0 0 12px #078cff80)}
+.project-info{padding:15px}.project-info h3{margin:0 0 5px;font-size:17px}.project-info p{margin:0 0 10px;color:#b9c9df;font-size:13px}.project-info a{font-size:13px;color:#35baff;font-weight:700}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.info-card{padding:23px;border:1px solid #1b477a;border-radius:15px;background:#071c3b}.info-card h3{margin:0 0 8px}.info-card p{margin:0;color:#c2d0e3}
+.skill-tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.skill-tags span{padding:7px 12px;border-radius:30px;border:1px solid #20548a;background:#0a2b53;font-size:13px}
+.contact{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:23px;border:1px solid #1b477a;border-radius:16px;background:linear-gradient(110deg,#08234a,#061a37)}
+.contact h2{margin:0 0 5px}.contact p{margin:0;color:#c1cfe1}.contact-actions{display:flex;gap:11px;flex-wrap:wrap}
+footer{padding:20px 0;color:#9eb1cb;font-size:13px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.menu-toggle{display:none;background:transparent;color:white;border:1px solid #1c5b9b;border-radius:8px;padding:8px}
+@media(max-width:1100px){.links{gap:18px}.services-row{grid-template-columns:220px 1fr}.services-list{gap:10px}.projects-grid{grid-template-columns:repeat(2,1fr)}.hero-grid{grid-template-columns:1.05fr .95fr}}
+@media(max-width:760px){
+ header{height:auto;min-height:70px}.nav{min-height:70px;flex-wrap:wrap}.brand{min-width:0}.brand strong{font-size:22px}.brand svg{width:46px}.github-top{display:none}.menu-toggle{display:block}
+ .links{display:none;order:3;width:100%;padding:0 0 14px;flex-wrap:wrap;gap:0 20px}.links.open{display:flex}.links a{height:38px}.links a:after{bottom:0}
+ /* Keep the hero copy and portrait side-by-side on phones, like the desktop layout. */
+ .hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);min-height:360px;align-items:center;gap:4px}
+ .hero-copy{min-width:0;padding:25px 0 22px}
+ .hero-person{height:340px;min-width:0;justify-content:flex-end;align-items:flex-end}
+ .hero-reference-image{width:100%;height:100%;max-width:none;object-fit:contain;object-position:right bottom}
+ h1{font-size:clamp(29px,7vw,40px);letter-spacing:-1.5px;line-height:1.04}
+ .role{font-size:clamp(15px,3.8vw,20px);line-height:1.18;margin:5px 0 10px}
+ .pill{font-size:9px;line-height:1.25;padding:6px 8px;gap:5px;margin-bottom:10px}
+ .pill svg{width:15px;height:15px;flex:none}
+ .lead{font-size:11px;line-height:1.45;margin:0 0 13px}
+ .buttons{gap:7px;flex-direction:column;align-items:flex-start}
+ .btn{min-height:35px;padding:0 11px;font-size:10px;gap:6px;white-space:nowrap}
+ .btn svg{width:15px;height:15px}
+ .benefits{display:none}
+ .services-row{grid-template-columns:1fr}.services-list{grid-template-columns:repeat(3,1fr)}.service{min-height:115px}
+ .projects-grid{grid-template-columns:1fr 1fr}.project-art{height:120px}
+ .about-grid{grid-template-columns:1fr}.contact{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:450px){
+ .wrap{width:94%}
+ .hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);min-height:330px;gap:0}
+ .hero-copy{padding:20px 0}
+ .hero-person{height:310px}
+ h1{font-size:clamp(27px,7.2vw,34px)}
+ .role{font-size:15px}
+ .lead{font-size:10px}
+ .pill{font-size:8px;padding:5px 6px}
+ .buttons{gap:6px}
+ .btn{min-height:32px;padding:0 8px;font-size:9px}
+ .services-list{grid-template-columns:repeat(2,1fr)}
+ .projects-grid{grid-template-columns:1fr}
+ .projects-top{align-items:flex-start;gap:12px;flex-direction:column}
+ .section-head h2{font-size:25px}
+}
+
+/* ===== Responsive layout refinements: phones, tablets, laptops and large displays ===== */
+html, body { max-width:100%; overflow-x:hidden; }
+img, svg, video, canvas { max-width:100%; }
+.wrap { width:min(1510px, calc(100% - 48px)); }
+
+@media (min-width:1600px) {
+  .wrap { width:min(1580px, calc(100% - 100px)); }
+  .hero, .hero-grid { min-height: min(720px, 46vw); }
+  .hero-person { height:min(720px, 46vw); }
+  .hero-copy { max-width:780px; }
+  .lead { font-size:clamp(17px, 1.05vw, 20px); }
+  .services-list { gap:20px; }
+  .section { padding-top:42px; padding-bottom:44px; }
+  .section-head h2 { font-size:clamp(29px, 1.65vw, 34px); }
+}
+
+@media (min-width:761px) and (max-width:1100px) {
+  .wrap { width:calc(100% - 52px); }
+  .brand { min-width:190px; gap:9px; }
+  .brand strong { font-size:24px; }
+  .brand small { font-size:11px; }
+  .brand svg { width:48px; }
+  .links { gap:clamp(10px, 1.5vw, 17px); font-size:13px; }
+  .github-top { padding:9px 12px; font-size:12px; }
+  .hero-grid { grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); }
+  .hero-copy { padding:36px 0 28px; }
+  .hero-person { height:440px; }
+  h1 { font-size:clamp(44px, 5.3vw, 60px); }
+  .role { font-size:clamp(21px, 2.5vw, 28px); }
+  .lead { font-size:15px; }
+  .services-row { grid-template-columns:1fr; gap:18px; }
+  .services-list { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .service { min-height:120px; }
+  .projects-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+@media (min-width:761px) and (max-width:900px) {
+  .nav { gap:10px; }
+  .brand { min-width:165px; }
+  .brand strong { font-size:21px; }
+  .brand small { font-size:10px; }
+  .brand svg { width:42px; }
+  .links { gap:10px; font-size:12px; }
+  .github-top { padding:8px 10px; font-size:11px; }
+  .hero-grid { grid-template-columns:minmax(0,1fr) minmax(0,.82fr); }
+  .hero-person { height:400px; }
+  .benefits { gap:12px; font-size:12px; }
+  .benefits i { display:none; }
+}
+
+@media (max-width:760px) {
+  .wrap { width:calc(100% - 32px); }
+  header { min-height:66px; }
+  .nav { min-height:66px; }
+  .hero { min-height:0; }
+  .hero-grid {
+    grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);
+    min-height:clamp(330px, 90vw, 430px);
+    gap:0;
+  }
+  .hero-copy { padding:24px 0 20px; }
+  .hero-person { height:clamp(310px, 84vw, 420px); }
+  .hero-reference-image { object-fit:contain; object-position:right bottom; }
+  .services-row { grid-template-columns:1fr; }
+  .services-list { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  .service { min-width:0; padding:12px 6px; }
+  .service strong { font-size:clamp(12px, 2.4vw, 15px); }
+  .service small { font-size:clamp(10px, 2vw, 12px); text-align:center; }
+  .projects-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .project-info { padding:12px; }
+  .project-info h3 { font-size:15px; }
+  .about-grid { grid-template-columns:1fr; }
+  .contact { align-items:flex-start; flex-direction:column; }
+  .contact-actions { width:100%; }
+}
+
+@media (max-width:560px) {
+  .wrap { width:calc(100% - 26px); }
+  .brand { gap:7px; }
+  .brand svg { width:39px; height:38px; }
+  .brand strong { font-size:20px; }
+  .brand small { font-size:10px; }
+  .hero-grid {
+    grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+    min-height:clamp(310px, 96vw, 380px);
+  }
+  .hero-copy { padding:19px 0 17px; }
+  .hero-person { height:clamp(290px, 90vw, 370px); }
+  h1 { font-size:clamp(25px, 7.4vw, 36px); letter-spacing:-1.4px; }
+  .role { font-size:clamp(14px, 3.9vw, 18px); margin:6px 0 9px; }
+  .pill { max-width:100%; font-size:8px; padding:5px 7px; gap:5px; }
+  .pill svg { width:14px; height:14px; }
+  .lead { font-size:clamp(9px, 2.7vw, 12px); line-height:1.4; margin-bottom:11px; }
+  .buttons { gap:6px; }
+  .btn { min-height:31px; padding:0 8px; font-size:9px; gap:5px; }
+  .btn svg { width:14px; height:14px; }
+  .services-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .projects-grid { grid-template-columns:1fr; }
+  .project-art { height:145px; }
+  .section { padding:26px 0; }
+  .section-head { gap:11px; }
+  .section-head .bar { width:35px; height:5px; }
+  .section-head h2 { font-size:23px; }
+  .section-head p { font-size:13px; }
+  .info-card { padding:17px; }
+  .contact { padding:17px; }
+  .contact-actions .btn { width:100%; }
+}
+
+@media (max-width:360px) {
+  .wrap { width:calc(100% - 20px); }
+  .hero-grid { grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); min-height:300px; }
+  .hero-person { height:285px; }
+  h1 { font-size:25px; }
+  .role { font-size:13px; }
+  .pill { font-size:7px; padding:4px 5px; }
+  .lead { font-size:9px; }
+  .btn { font-size:8px; min-height:29px; padding:0 6px; }
+  .brand strong { font-size:18px; }
+  .brand small { font-size:9px; }
+}
+
+@media (max-height:500px) and (orientation:landscape) and (max-width:900px) {
+  .hero-grid { min-height:300px; }
+  .hero-person { height:300px; }
+  .hero-copy { padding:16px 0; }
+  .benefits { display:none; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
+
+
+/* Mobile home hero: give the introduction full width and the portrait its own space.
+   Desktop/tablet rules above remain unchanged. */
+@media (max-width:760px) {
+  .hero { min-height:0; }
+  .hero-grid {
+    grid-template-columns:minmax(0,1fr);
+    min-height:0;
+    gap:0;
+    padding-top:10px;
+  }
+  .hero-copy {
+    width:100%;
+    max-width:none;
+    padding:30px 0 14px;
+  }
+  .pill {
+    font-size:clamp(11px, 3vw, 13px);
+    line-height:1.35;
+    padding:8px 12px;
+    gap:8px;
+    margin-bottom:16px;
+  }
+  .pill svg { width:18px; height:18px; }
+  h1 {
+    font-size:clamp(42px, 10vw, 58px);
+    line-height:1.02;
+    letter-spacing:-2px;
+    margin-bottom:8px;
+  }
+  .role {
+    font-size:clamp(21px, 5.2vw, 29px);
+    line-height:1.18;
+    margin:0 0 14px;
+  }
+  .lead {
+    max-width:650px;
+    font-size:clamp(14px, 3.7vw, 16px);
+    line-height:1.6;
+    margin:0 0 19px;
+  }
+  .buttons {
+    flex-direction:row;
+    align-items:stretch;
+    gap:10px;
+  }
+  .btn {
+    min-height:46px;
+    padding:0 15px;
+    font-size:12px;
+    gap:8px;
+    white-space:normal;
+  }
+  .btn svg { width:17px; height:17px; }
+  .benefits {
+    display:flex;
+    gap:10px 16px;
+    margin-top:18px;
+    font-size:12px;
+  }
+  .benefits i { display:none; }
+  .benefits span { gap:6px; }
+  .benefits svg { width:17px; height:17px; }
+  .hero-person {
+    width:100%;
+    height:clamp(280px, 78vw, 390px);
+    min-width:0;
+    justify-content:center;
+    align-items:flex-end;
+    overflow:hidden;
+  }
+  .hero-person:before {
+    right:auto;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:-105px;
+    width:min(88vw, 390px);
+    height:340px;
+  }
+  .hero-reference-image {
+    width:min(100%, 390px);
+    height:100%;
+    object-fit:contain;
+    object-position:center bottom;
+  }
+}
+@media (max-width:450px) {
+  .wrap { width:calc(100% - 28px); }
+  .hero-copy { padding-top:25px; }
+  .pill { font-size:10px; padding:7px 10px; }
+  h1 { font-size:clamp(39px, 10.5vw, 48px); }
+  .role { font-size:20px; }
+  .lead { font-size:14px; line-height:1.55; }
+  .buttons .btn { flex:1 1 calc(50% - 6px); min-width:0; }
+  .buttons .btn.whatsapp { flex-basis:100%; }
+  .hero-person { height:clamp(270px, 82vw, 350px); }
+  .benefits { font-size:11px; }
+}
+@media (max-width:360px) {
+  .hero-copy { padding-top:22px; }
+  h1 { font-size:37px; }
+  .role { font-size:18px; }
+  .lead { font-size:13px; }
+  .hero-person { height:270px; }
+}
+
+
+
+/* Desktop/laptop hero alignment fix:
+   Stretch the portrait column to the complete hero row height.
+   Keep the portrait anchored to the bottom edge at every desktop zoom/viewport. */
+@media (min-width:761px) {
+  .hero-grid {
+    align-items:stretch;
+  }
+  .hero-person {
+    height:auto;
+    min-height:475px;
+    align-self:stretch;
+    display:flex;
+    align-items:flex-end;
+    justify-content:flex-end;
+  }
+  .hero-reference-image {
+    display:block;
+    width:94%;
+    height:94%;
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+    object-position:center bottom;
+  }
+}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#home" aria-label="Parveez home">
+   <svg viewBox="0 0 64 54" fill="none" aria-hidden="true"><path d="M17 39H48c8 0 13-5 13-12 0-7-5-12-12-12-2-8-9-13-17-12-8 1-13 7-14 14C9 16 3 22 3 29c0 6 5 10 14 10Z" stroke="currentColor" stroke-width="3.5"/><rect x="20" y="25" width="29" height="7" rx="2" stroke="currentColor" stroke-width="2.5"/><rect x="20" y="34" width="29" height="7" rx="2" stroke="currentColor" stroke-width="2.5"/><path d="M25 28.5h2m-2 9h2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+   <span><strong>Parveez</strong><small>AWS Cloud Portfolio</small></span>
+  </a>
+  <nav class="links" id="navlinks"><a class="active" href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <a class="github-top" href="https://github.com/Umar-Aws/aws-cloud-infrastructure-lab" target="_blank" rel="noopener">
+   <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.04-1.15 3.04-1.15.61 1.54.23 2.68.12 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.62 5.24-5.11 5.52.4.35.75 1.03.75 2.08V22c0 .29.2.64.76.53A11.1 11.1 0 0 0 12 .9Z"/></svg>
+   View on GitHub ↗
+  </a>
+  <button class="menu-toggle" onclick="document.getElementById('navlinks').classList.toggle('open')" aria-label="Toggle navigation">☰</button>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+ <div class="hero-copy">
+  <div class="pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04A7.49 7.49 0 0 0 5 8a5.5 5.5 0 0 0 .5 11H19a4.5 4.5 0 0 0 .35-8.96ZM12 13l-3 3h2v3h2v-3h2l-3-3Z"/></svg>AWS Cloud Support &amp; Infrastructure Services</div>
+  <h1>Hi, I’m <span>Parveez</span></h1>
+  <p class="role">AWS Cloud Support &amp; Infrastructure</p>
+  <p class="lead">I build my cloud skills through hands-on AWS projects, working with infrastructure, storage, access management and networking. Explore my practical work and the services I can help configure.</p>
+  <div class="buttons">
+   <a class="btn primary" href="https://github.com/Umar-Aws/aws-cloud-infrastructure-lab" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.04-1.15 3.04-1.15.61 1.54.23 2.68.12 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.62 5.24-5.11 5.52.4.35.75 1.03.75 2.08V22c0 .29.2.64.76.53A11.1 11.1 0 0 0 12 .9Z"/></svg>View My GitHub <span>→</span></a>
+   <a class="btn outline" href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h7l2 2h9v11H3z"/><path d="M3 7V5h7l2 2"/></svg>View Portfolio <span>→</span></a>
+   <a class="btn whatsapp" href="https://wa.me/923293142898" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z"/><path d="M8 8.2c.4 2.5 2.1 4.2 4.8 5.1l1.3-1.2 2 .9c-.1 1.2-.9 2-2.2 2-3.8-.5-6.6-3.4-7-7.1 0-1.2.8-2 2-2.1l.9 2-1.8.4Z"/></svg>Chat on WhatsApp <span>→</span></a>
+  </div>
+  <div class="benefits"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></svg>Cloud Solutions</span><i></i><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 20 5v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="m9 12 2 2 4-5"/></svg>Secure Configuration</span><i></i><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 13a8 8 0 0 1 16 0"/><path d="M4 13v5h4v-5zm12 0v5h4v-5zM12 21h3"/></svg>Practical Support</span></div>
+ </div>
+ <div class="hero-person">
+  <img class="hero-reference-image" src="assets/parveez-portrait-cutout.png" alt="Parveez wearing his original blue shirt and navy waistcoat, standing with folded arms">
+ </div>
+</div></section>
+
+<section class="section" id="services"><div class="wrap services-row">
+ <div class="services-intro"><div class="section-head"><span class="bar"></span><div><h2>My Services</h2><p>Practical AWS services for cloud infrastructure needs.</p></div></div><a class="btn outline" href="#contact">Explore All Services →</a></div>
+ <div class="services-list">
+  <a class="service" href="#contact"><svg viewBox="0 0 48 48"><path fill="#ff9b18" d="m24 3 20 10-20 11L4 13 24 3Zm-20 14 18 10v19L4 36V17Zm40 0v19L26 46V27l18-10Z"/></svg><strong>EC2</strong><small>Compute</small></a>
+  <a class="service" href="#contact"><svg viewBox="0 0 48 48" fill="none" stroke="#a65cff" stroke-width="5"><circle cx="24" cy="8" r="5" fill="#a65cff"/><circle cx="9" cy="37" r="5" fill="#a65cff"/><circle cx="39" cy="37" r="5" fill="#a65cff"/><path d="M22 13 11 32m15-19 11 19M14 37h20"/></svg><strong>VPC</strong><small>Networking</small></a>
+  <a class="service" href="#contact"><svg viewBox="0 0 48 48" fill="none" stroke="#79d94c" stroke-width="4"><path d="M8 13h32l-3 27H11L8 13Z"/><path d="M8 13c0-5 32-5 32 0s-32 5-32 0Z"/><path d="M17 23v10m14-10v10"/></svg><strong>S3</strong><small>Storage</small></a>
+  <a class="service" href="#contact"><svg viewBox="0 0 48 48"><path fill="#ff5252" d="M24 3 42 9v14c0 11-7 18-18 22C13 41 6 34 6 23V9l18-6Z"/><path d="m24 12-8 15h7l-1 9 10-16h-7l1-8Z" fill="#081b38"/></svg><strong>IAM</strong><small>Security</small></a>
+  <a class="service" href="#contact"><svg viewBox="0 0 48 48" fill="#178fff"><ellipse cx="24" cy="10" rx="17" ry="7"/><path d="M7 10v27c0 9 34 9 34 0V10c0 9-34 9-34 0Z"/><path d="M7 19c0 9 34 9 34 0M7 28c0 9 34 9 34 0" fill="none" stroke="#07305f" stroke-width="2"/></svg><strong>EBS</strong><small>Volumes</small></a>
+  <a class="service" href="#contact"><svg viewBox="0 0 48 48"><path fill="#f5c12b" d="M24 4c-8 0-13 8-12 18 1 7 4 11 8 11h8c4 0 7-4 8-11C37 12 32 4 24 4Z"/><path fill="#202b3d" d="M13 16c-5-3-9 0-8 5 1 4 5 6 10 4l-2-9Zm22 0c5-3 9 0 8 5-1 4-5 6-10 4l2-9Z"/><path fill="#fff" d="M17 35h14l5 6c-1 4-11 4-12 1-2 3-11 3-12-1l5-6Z"/><path fill="#202b3d" d="M17 12h14v3H17z"/><circle cx="20" cy="20" r="2" fill="#202b3d"/><circle cx="28" cy="20" r="2" fill="#202b3d"/></svg><strong>Linux</strong><small>Support</small></a>
+ </div>
+</div></section>
+
+<section class="section projects" id="projects"><div class="wrap">
+ <div class="projects-top"><div class="section-head"><span class="bar"></span><div><h2>Featured Projects</h2><p>Hands-on AWS projects with practical implementation.</p></div></div><a class="btn outline" href="https://github.com/Umar-Aws/aws-cloud-infrastructure-lab" target="_blank" rel="noopener">View on GitHub →</a></div>
+ <div class="projects-grid">
+  <article class="project"><div class="project-art"><svg viewBox="0 0 100 100" fill="none" stroke="#29a9ff" stroke-width="3"><path d="M50 8 88 28v44L50 92 12 72V28L50 8Z"/><path d="M12 28 50 49l38-21M50 49v43M31 18l38 20M31 82V48"/></svg></div><div class="project-info"><h3>VPC &amp; EC2 Infrastructure</h3><p>Custom VPC, subnets, route tables, Internet Gateway and Linux EC2 access.</p><a href="https://github.com/Umar-Aws/aws-cloud-infrastructure-lab" target="_blank" rel="noopener">View repository →</a></div></article>
+  <article class="project"><div class="project-art"><svg viewBox="0 0 100 100" fill="none" stroke="#70d94a" stroke-width="4"><path d="M18 27h64l-7 56H25l-7-56Z"/><path d="M18 27c0-12 64-12 64 0s-64 12-64 0Z"/><path d="M35 46v22m30-22v22"/></svg></div><div class="project-info"><h3>S3 Storage Configuration</h3><p>Bucket versioning, lifecycle rules, storage settings and presigned URL practice.</p><a href="https://github.com/Umar-Aws/aws-cloud-infrastructure-lab" target="_blank" rel="noopener">View repository →</a></div></article>
+  <article class="project"><div class="project-art"><svg viewBox="0 0 100 100" fill="none" stroke="#ff6a6a" stroke-width="4"><path d="M50 9 83 21v25c0 23-13 37-33 46C30 83 17 69 17 46V21L50 9Z"/><path d="m36 49 10 10 20-23"/></svg></div><div class="project-info"><h3>IAM Access Management</h3><p>IAM users, groups, roles, policies and permission configuration practice.</p><a href="https://github.com/Umar-Aws/aws-cloud-infrastructure-lab" target="_blank" rel="noopener">View repository →</a></div></article>
+  <article class="project"><div class="project-art"><svg viewBox="0 0 100 100" fill="none" stroke="#b38cff" stroke-width="4"><rect x="17" y="18" width="66" height="64" rx="7"/><path d="M27 32h46M27 45h46M27 58h46M27 71h25"/><circle cx="72" cy="71" r="4" fill="#b38cff"/></svg></div><div class="project-info"><h3>EBS Volume &amp; Snapshot</h3><p>Additional EBS volume, Linux mount workflow and snapshot creation.</p><a href="https://github.com/Umar-Aws/aws-cloud-infrastructure-lab" target="_blank" rel="noopener">View repository →</a></div></article>
+ </div>
+</div></section>
+
+<section class="section" id="about"><div class="wrap"><div class="section-head"><span class="bar"></span><div><h2>About Me</h2><p>Learning through practical cloud infrastructure projects.</p></div></div>
+ <div class="about-grid"><article class="info-card"><h3>Background</h3><p>I am developing my knowledge of AWS cloud services, Linux and networking through structured learning and hands-on labs. My focus is understanding how cloud environments are configured, secured and maintained.</p></article>
+ <article class="info-card" id="skills"><h3>Technical Skills</h3><p>Tools and services I have practised in my AWS portfolio labs.</p><div class="skill-tags"><span>Amazon EC2</span><span>Amazon VPC</span><span>Amazon S3</span><span>AWS IAM</span><span>Amazon EBS</span><span>Linux</span><span>Networking</span><span>AWS CLI</span></div></article></div>
+</div></section>
+
+<section class="section" id="contact"><div class="wrap"><div class="contact"><div><h2>Let’s Connect</h2><p>Have a question about my projects or need help with an AWS configuration task?</p></div><div class="contact-actions">
+ <a class="btn whatsapp" href="https://wa.me/923293142898" target="_blank" rel="noopener">WhatsApp →</a>
+ <a class="btn outline" href="https://mail.google.com/mail/?view=cm&fs=1&to=nextechofficial001%40gmail.com&su=AWS%20Cloud%20Portfolio%20Enquiry">Email Me →</a>
+ <a class="btn outline" href="https://github.com/Umar-Aws/aws-cloud-infrastructure-lab" target="_blank" rel="noopener">GitHub →</a>
+ </div></div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 Parveez · AWS Cloud Portfolio</span><span>Practical learning · Clear documentation · Cloud fundamentals</span></div></footer>
+<script>
+const navLinks=[...document.querySelectorAll('.links a')];
+const sections=[...document.querySelectorAll('main section[id]')];
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}}),{rootMargin:'-35% 0px -55% 0px'});
+sections.forEach(s=>observer.observe(s));
+navLinks.forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
+</script>
+</body>
+</html>
